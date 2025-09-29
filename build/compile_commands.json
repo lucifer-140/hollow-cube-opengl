@@ -1,0 +1,8 @@
+[
+{
+  "directory": "C:/Users/LENOVO/My Digital Vault/Developer/Projects/opengl/cube/build",
+  "command": "C:\\msys64\\mingw64\\bin\\g++.exe   -g -o CMakeFiles\\freeglut_demo.dir\\src\\main.cpp.obj -c \"C:\\Users\\LENOVO\\My Digital Vault\\Developer\\Projects\\opengl\\cube\\src\\main.cpp\"",
+  "file": "C:/Users/LENOVO/My Digital Vault/Developer/Projects/opengl/cube/src/main.cpp",
+  "output": "CMakeFiles/freeglut_demo.dir/src/main.cpp.obj"
+}
+]

@@ -1,0 +1,128 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{indentfirst}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\setstretch{1.2}
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+
+\title{\textbf{UTS Grafika Komputer}\\
+Implementasi Kubus Berongga 3D dengan Animasi, Pencahayaan, dan Antarmuka Interaktif Berbasis OpenGL}
+
+\author{
+Alsando Phen (NIM: 03082230020) \\
+Dave Jansen Ongkaputra (NIM: 03082230030)
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{logo.png}
+\end{center}
+\thispagestyle{empty}
+\newpage
+
+\section{Pendahuluan}
+Grafika komputer memungkinkan visualisasi objek 3D dengan berbagai efek transformasi dan pencahayaan. Salah satu bentuk dasar yang sering digunakan sebagai studi kasus adalah \textbf{kubus}. Pada implementasi kali ini, kubus tidak hanya divisualisasikan sebagai objek padat, tetapi dibuat menjadi \textbf{kubus berongga}, yaitu kubus solid transparan yang di dalamnya terdapat \textbf{kubus wireframe}. 
+
+Program ini dibangun menggunakan \textbf{OpenGL} dengan pustaka FreeGLUT, dilengkapi animasi rotasi, translasi, serta perubahan skala. Selain itu, ditambahkan \textbf{antarmuka interaktif} berupa kotak centang (checkbox) dan tombol reset, yang memungkinkan pengguna mengaktifkan/menonaktifkan transformasi tertentu.
+
+\section{Tujuan}
+\begin{enumerate}
+    \item Mempelajari implementasi model kubus berongga dengan kombinasi solid cube dan wireframe cube.
+    \item Memahami penggunaan blending dan transparansi dalam OpenGL.
+    \item Menerapkan transformasi 3D (rotasi, translasi, scaling) secara animatif.
+    \item Mengintegrasikan antarmuka interaktif berbasis overlay 2D.
+\end{enumerate}
+
+\section{Landasan Teori}
+\subsection{Transformasi Geometri}
+Transformasi dilakukan dengan operasi matriks homogen $4 \times 4$. Urutan transformasi tetap menjadi hal penting:
+\begin{itemize}
+    \item \textbf{Translasi} dengan \texttt{glTranslatef}.
+    \item \textbf{Rotasi} dengan \texttt{glRotatef}.
+    \item \textbf{Scaling} dengan \texttt{glScalef}.
+\end{itemize}
+
+\subsection{Blending dan Transparansi}
+Agar kubus luar terlihat transparan, program menggunakan \textbf{alpha blending}:
+\begin{lstlisting}[language=C++]
+glEnable(GL_BLEND);
+glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+glColor4f(0.2f, 0.6f, 0.9f, 0.45f); // transparan
+\end{lstlisting}
+Dengan ini, bagian dalam (kubus wireframe) tetap terlihat walaupun berada di dalam objek solid.
+
+\subsection{Model Pencahayaan}
+Program masih menggunakan pencahayaan OpenGL dasar (ambient dan diffuse) dari \texttt{GL\_LIGHT0}, sehingga kubus luar mendapat efek cahaya, sementara kubus wireframe tetap digambar tanpa pencahayaan agar garis-garis terlihat jelas.
+
+\subsection{Overlay 2D}
+UI sederhana digambar menggunakan \texttt{gluOrtho2D} untuk memproyeksikan koordinat piksel. Checkbox dan tombol digambar dengan primitif garis, serta interaksi diatur dengan \texttt{glutMouseFunc}.
+
+\section{Implementasi Program}
+\subsection*{Inisialisasi}
+\begin{itemize}
+    \item Uji kedalaman diaktifkan dengan \texttt{glEnable(GL\_DEPTH\_TEST)}.
+    \item Pencahayaan diaktifkan menggunakan \texttt{GL\_LIGHTING} dan \texttt{GL\_LIGHT0}.
+    \item Blending untuk transparansi diaktifkan.
+\end{itemize}
+
+\subsection*{Display Function}
+\begin{enumerate}
+    \item Kamera diatur dengan \texttt{gluLookAt}.
+    \item Kubus wireframe dalam digambar lebih kecil (\texttt{glutWireCube(0.9)}).
+    \item Kubus solid luar digambar transparan dengan \texttt{glutSolidCube(1.5)}.
+    \item Overlay 2D ditambahkan untuk interaksi.
+\end{enumerate}
+
+\subsection*{Timer Function}
+Animasi tetap menggunakan \texttt{glutTimerFunc} dengan perubahan rotasi, scaling, dan translasi.
+
+\subsection*{Interaksi Mouse}
+Checkbox dan tombol reset berfungsi sama seperti implementasi lama.
+
+\subsection*{Cuplikan Kode}
+\begin{lstlisting}[language=C++,basicstyle=\ttfamily\small,keywordstyle=\color{blue}]
+glDisable(GL_LIGHTING);
+glColor3f(1.0f, 1.0f, 1.0f);
+glutWireCube(0.9f); 
+
+glEnable(GL_LIGHTING);
+glColor4f(0.2f, 0.6f, 0.9f, 0.45f);
+glutSolidCube(1.5f); 
+\end{lstlisting}
+
+\section{Hasil dan Pembahasan}
+\begin{itemize}
+    \item Kubus wireframe terlihat jelas di dalam kubus luar.
+    \item Efek transparansi membuat interaksi antara objek dalam dan luar dapat diamati.
+    \item Animasi rotasi, translasi, dan scaling tetap berjalan normal sesuai status transformasi.
+    \item UI berbasis overlay memberikan fleksibilitas interaktif.
+\end{itemize}
+
+\section{Kesimpulan}
+\begin{enumerate}
+    \item Implementasi kubus berongga berhasil menunjukkan penggunaan blending dan transparansi di OpenGL.
+    \item Integrasi wireframe dan solid cube memperlihatkan perbedaan visual antara objek padat dan objek garis.
+    \item Transformasi dapat dikombinasikan dengan kontrol interaktif untuk memberikan pengalaman visual yang dinamis.
+\end{enumerate}
+
+\section{Screenshot Program}
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{screenshot1.png}\\
+\end{center}
+
+\section{Referensi}
+\begin{itemize}
+    \item FreeGLUT Documentation: \texttt{http://freeglut.sourceforge.net/}
+\end{itemize}
+
+\end{document}
